@@ -1,0 +1,16 @@
+{
+  "siteId": "WSG20261216133011000001",
+  "methods": {
+    "WHATSAPP": {
+      "phone": "+254793911356",
+      "currency": "KES",
+      "label": "WhatsApp ordering",
+      "enabled": true
+    }
+  },
+  "lastChange": {
+    "revision": "82cc202da29ee8b461923694dc6eca85",
+    "method": "WHATSAPP",
+    "action": "add"
+  }
+}

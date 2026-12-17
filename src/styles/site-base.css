@@ -1,0 +1,227 @@
+:root {
+  color-scheme: dark;
+  --ink: #061420;
+  --ink-soft: #0b2230;
+  --paper: #e9f3fa;
+  --ice: #a9dcf5;
+  --steel: #7fa3b6;
+  --line: #1d3644;
+  --edge: clamp(1.25rem, 4.2vw, 4.5rem);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  background: var(--ink);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: Archivo, system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--ice);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 3px;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+summary {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.02em;
+  width: 100%;
+  font-family: Archivo, system-ui, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.055em;
+  line-height: 0.78;
+  color: #071a26;
+  font-size: clamp(2.4rem, 10.6vw, 11rem);
+}
+
+.hero-image {
+  transform: translate3d(var(--pan-x, 0px), var(--pan-y, 0px), 0) rotate(var(--tilt, 0deg));
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.mark-drift {
+  transform: translate3d(var(--mark-x, 0px), var(--mark-y, 0px), 0);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rule {
+  border-top: 1px solid var(--line);
+}
+
+.link-underline {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.prose-copy > p {
+  margin: 0 0 1.35em;
+  max-width: 68ch;
+  color: rgba(233, 243, 250, 0.78);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.prose-copy > p:first-child {
+  color: var(--paper);
+  font-size: 1.2rem;
+  line-height: 1.65;
+}
+
+.prose-copy-light > p {
+  color: rgba(6, 20, 32, 0.74);
+}
+
+.prose-copy-light > p:first-child {
+  color: #071a26;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+.checkout-ui button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0.5rem 0.5rem 0;
+  padding: 0.7rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--ice);
+  background: var(--ice);
+  color: var(--ink);
+  font-family: Archivo, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.checkout-ui button:hover:not(:disabled) {
+  background: var(--paper);
+  border-color: var(--paper);
+}
+
+.checkout-ui button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.checkout-ui section {
+  display: block;
+}
+
+.checkout-ui a {
+  color: var(--ice);
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+  font-size: 0.875rem;
+}
+
+.checkout-ui dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+  margin: 1rem 0;
+  font-size: 0.875rem;
+}
+
+.checkout-ui dt {
+  color: rgba(233, 243, 250, 0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 10px;
+  padding-top: 0.2rem;
+}
+
+.checkout-ui dd {
+  margin: 0;
+  color: var(--paper);
+}
+
+.checkout-ui p {
+  max-width: 54ch;
+  color: rgba(233, 243, 250, 0.65);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.checkout-ui form {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  max-width: 26rem;
+}
+
+.checkout-ui form label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(233, 243, 250, 0.55);
+}
+
+.checkout-ui form input,
+.checkout-ui form textarea {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.6rem 0.7rem;
+  color: var(--paper);
+  font-size: 0.9375rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
